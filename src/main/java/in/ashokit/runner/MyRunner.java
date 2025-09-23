@@ -56,8 +56,18 @@ public class MyRunner implements ApplicationRunner {
          */
 
         // call fetchOrdersByOrderStatus()
+        /*
         List<Order> lstOrders = orderService.fetchOrdersByOrderStatus(OrderStatus.PROCESSED.getValue());
         lstOrders.forEach(System.out::println);
+        */
+
+        // call fetchAllByDatePurchased()
+        List<Order> ordersList = orderService.fetchAllByDatePurchased(LocalDate.of(2025,9,16));
+        ordersList.forEach(System.out::println);
+
+        // call getAll()
+        List<Order> listOrders = orderService.getAll(1011L);
+        listOrders.forEach(System.out::println);
 
     }
 

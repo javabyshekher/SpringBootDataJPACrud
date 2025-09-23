@@ -1,11 +1,24 @@
 package in.ashokit.entity;
 
 import jakarta.persistence.*;
+import jdk.jfr.DataAmount;
+import lombok.*;
 
 import java.time.LocalDate;
 
 @Entity
 @Table(name =  "ORDERS")
+@NamedQuery(name="Order.fetchAllByDatePurchased",
+        query= "SELECT o FROM Order o WHERE o.datePurchased = ?1")
+@NamedNativeQuery(name="Order.getAll",
+        query="SELECT * FROM ORDERS WHERE CUSTOMER_ID = ?",
+        resultClass = Order.class )
+@Getter
+@Setter
+@ToString
+@NoArgsConstructor
+@AllArgsConstructor
+
 public class Order {
     @Id
     @Column(name = "ORDER_ID")
@@ -21,57 +34,5 @@ public class Order {
     @Column(name = "ORDER_STATUS")
     private OrderStatus orderStatus;
 
-    // no-argument constructor
-    public Order() {
-    }
 
-    // all arguments constructor
-    public Order(Long orderId, Long customerId, LocalDate datePurchased, OrderStatus orderStatus) {
-        this.orderId = orderId;
-        this.customerId = customerId;
-        this.datePurchased = datePurchased;
-        this.orderStatus = orderStatus;
-    }
-
-    public Long getOrderId() {
-        return orderId;
-    }
-
-    public void setOrderId(Long orderId) {
-        this.orderId = orderId;
-    }
-
-    public Long getCustomerId() {
-        return customerId;
-    }
-
-    public void setCustomerId(Long customerId) {
-        this.customerId = customerId;
-    }
-
-    public LocalDate getDatePurchased() {
-        return datePurchased;
-    }
-
-    public void setDatePurchased(LocalDate datePurchased) {
-        this.datePurchased = datePurchased;
-    }
-
-    public OrderStatus getOrderStatus() {
-        return orderStatus;
-    }
-
-    public void setOrderStatus(OrderStatus orderStatus) {
-        this.orderStatus = orderStatus;
-    }
-
-    @Override
-    public String toString() {
-        return "Order{" +
-                "orderId=" + orderId +
-                ", customerId=" + customerId +
-                ", datePurchased=" + datePurchased +
-                ", orderStatus=" + orderStatus +
-                '}';
-    }
 }
